@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8">
+  <title>Брояч до Коледа</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #2e8b57, #0d2b0d);
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 100px;
+    }
+    h1 {
+      font-size: 50px;
+      margin-bottom: 30px;
+    }
+    #countdown {
+      font-size: 40px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎄 Брояч до Коледа 2025 🎅</h1>
+  <div id="countdown"></div>
+
+  <script>
+    function updateCountdown() {
+      const christmas = new Date("Dec 25, 2025 00:00:00").getTime();
+      const now = new Date().getTime();
+      const diff = christmas - now;
+
+      if (diff <= 0) {
+        document.getElementById("countdown").innerHTML = "Весела Коледа! 🎁✨";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById("countdown").innerHTML =
+        days + " дни " + hours + " часа " + minutes + " минути " + seconds + " секунди ";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
